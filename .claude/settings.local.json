@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:juliakrantz.com)",
+      "WebSearch",
+      "WebFetch(domain:www.awwwards.com)",
+      "Bash(curl -s \"https://juliakrantz.com/\")",
+      "WebFetch(domain:naughtyduk.com)",
+      "WebFetch(domain:ssscript.app)",
+      "Bash(curl -s \"https://www.reallyupthere.com/\")",
+      "Bash(curl -s \"https://ssscript.app/\")",
+      "Bash(python -m http.server 8080)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/)",
+      "Bash(start *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
