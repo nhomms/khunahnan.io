@@ -3,78 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATOMIC — Portfolio</title>
+  <title>YOUR NAME — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Creative portfolio. Design meets code.">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Creative portfolio. WebGL experiences.">
+  <meta name="theme-color" content="#0a0a0f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- Noise Overlay -->
-<div class="noise"></div>
+<!-- WebGL Canvas -->
+<canvas id="webgl"></canvas>
+
+<!-- Loading Screen -->
+<div class="loading" id="loading">
+  <div class="loading__bar">
+    <div class="loading__progress"></div>
+  </div>
+  <div class="loading__text">INITIALIZING</div>
+</div>
 
 <!-- Custom Cursor -->
 <div class="cursor">
-  <div class="cursor__dot"></div>
-  <div class="cursor__ring"></div>
+  <div class="cursor__inner"></div>
 </div>
 
-<!-- Intro Overlay -->
-<div id="intro"></div>
-
-<!-- Marquee -->
-<div class="marquee">
-  <div class="marquee__inner">
-    <span>DESIGN</span>
-    <span class="marquee__dot">●</span>
-    <span>DEVELOP</span>
-    <span class="marquee__dot">●</span>
-    <span>CREATE</span>
-    <span class="marquee__dot">●</span>
-    <span>DESIGN</span>
-    <span class="marquee__dot">●</span>
-    <span>DEVELOP</span>
-    <span class="marquee__dot">●</span>
-    <span>CREATE</span>
-    <span class="marquee__dot">●</span>
-  </div>
-</div>
-
-<!-- Main Container -->
-<div class="container">
+<!-- Main Content -->
+<div class="content">
 
   <!-- Header -->
   <header class="header">
-    <div class="header__left">
-      <span class="header__label">[PORTFOLIO]</span>
-      <span class="header__year">2026</span>
+    <div class="header__logo">
+      <span class="logo__text">YN</span>
     </div>
     <nav class="header__nav">
-      <a href="#work" class="nav-link"><span class="nav-link__num">01</span>WORK</a>
-      <a href="#about" class="nav-link"><span class="nav-link__num">02</span>ABOUT</a>
-      <a href="#contact" class="nav-link"><span class="nav-link__num">03</span>CONTACT</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="hero__bg">
-      <div class="hero__grid"></div>
-    </div>
-    <div class="hero__content">
-      <p class="hero__label">CREATIVE DEVELOPER</p>
+    <div class="hero__inner">
+      <p class="hero__subtitle">CREATIVE DEVELOPER</p>
       <h1 class="hero__title">
         <span class="hero__line">YOUR</span>
-        <span class="hero__line hero__line--alt">NAME</span>
+        <span class="hero__line hero__line--shift">NAME</span>
       </h1>
-      <div class="hero__meta">
-        <span class="hero__location">YOUR CITY</span>
-        <span class="hero__divider">/</span>
-        <span class="hero__status">AVAILABLE</span>
+      <p class="hero__desc">
+        Crafting immersive digital experiences through code and design.
+      </p>
+      <div class="hero__cta">
+        <a href="#work" class="btn btn--primary">
+          <span class="btn__text">View Work</span>
+          <span class="btn__icon">→</span>
+        </a>
       </div>
     </div>
     <div class="hero__scroll">
@@ -85,31 +71,43 @@
 
   <!-- About Section -->
   <section class="about" id="about">
-    <div class="about__grid">
+    <div class="about__inner">
       <div class="about__label">
         <span class="label__num">01</span>
         <span class="label__text">ABOUT</span>
       </div>
       <div class="about__content">
         <p class="about__text">
-          I build digital experiences that live at the intersection of design and engineering. Every pixel serves a purpose, every interaction tells a story.
+          I'm a creative developer passionate about pushing the boundaries of web experiences. Specializing in WebGL, Three.js, and interactive design, I create memorable digital moments that blend aesthetics with functionality.
         </p>
         <p class="about__text">
-          My work is characterized by brutalist aesthetics, bold typography, and uncompromising attention to detail. I believe in the power of restraint—knowing what to leave out is as important as what to include.
+          My approach combines technical precision with artistic vision—every project is an opportunity to explore new possibilities in digital storytelling.
         </p>
       </div>
-      <div class="about__stats">
-        <div class="stat">
-          <span class="stat__num">50+</span>
-          <span class="stat__label">PROJECTS</span>
+      <div class="about__skills">
+        <div class="skill">
+          <span class="skill__name">WebGL</span>
+          <div class="skill__bar">
+            <div class="skill__fill" style="width: 95%"></div>
+          </div>
         </div>
-        <div class="stat">
-          <span class="stat__num">8</span>
-          <span class="stat__label">YEARS</span>
+        <div class="skill">
+          <span class="skill__name">Three.js</span>
+          <div class="skill__bar">
+            <div class="skill__fill" style="width: 90%"></div>
+          </div>
         </div>
-        <div class="stat">
-          <span class="stat__num">∞</span>
-          <span class="stat__label">CURIOSITY</span>
+        <div class="skill">
+          <span class="skill__name">React</span>
+          <div class="skill__bar">
+            <div class="skill__fill" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill">
+          <span class="skill__name">Creative Coding</span>
+          <div class="skill__bar">
+            <div class="skill__fill" style="width: 92%"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -122,131 +120,80 @@
         <span class="label__num">02</span>
         <span class="label__text">SELECTED WORK</span>
       </div>
-      <span class="work__count">[08]</span>
     </div>
 
     <div class="work__grid">
       <!-- Project 1 -->
-      <a href="#" class="project project--large">
-        <div class="project__inner">
+      <a href="#" class="project project--featured">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--1"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">01</span>
-          <div class="project__content">
-            <h3 class="project__title">NEBULA INTERFACE</h3>
-            <p class="project__cat">Design / Development</p>
-          </div>
-          <div class="project__visual project__visual--nebula"></div>
+          <h3 class="project__title">Crystal Interface</h3>
+          <p class="project__cat">WebGL / Three.js</p>
         </div>
       </a>
 
       <!-- Project 2 -->
       <a href="#" class="project">
-        <div class="project__inner">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--2"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">02</span>
-          <div class="project__content">
-            <h3 class="project__title">QUANTUM BRAND</h3>
-            <p class="project__cat">Branding</p>
-          </div>
-          <div class="project__visual project__visual--quantum"></div>
+          <h3 class="project__title">Aurora Brand</h3>
+          <p class="project__cat">Branding / Motion</p>
         </div>
       </a>
 
       <!-- Project 3 -->
       <a href="#" class="project">
-        <div class="project__inner">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--3"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">03</span>
-          <div class="project__content">
-            <h3 class="project__title">ECHO PLATFORM</h3>
-            <p class="project__cat">Product Design</p>
-          </div>
-          <div class="project__visual project__visual--echo"></div>
+          <h3 class="project__title">Echo Platform</h3>
+          <p class="project__cat">Product Design</p>
         </div>
       </a>
 
       <!-- Project 4 -->
-      <a href="#" class="project project--wide">
-        <div class="project__inner">
+      <a href="#" class="project">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--4"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">04</span>
-          <div class="project__content">
-            <h3 class="project__title">PRISM STUDIO</h3>
-            <p class="project__cat">Creative Direction</p>
-          </div>
-          <div class="project__visual project__visual--prism"></div>
+          <h3 class="project__title">Prism Studio</h3>
+          <p class="project__cat">Creative Direction</p>
         </div>
       </a>
 
       <!-- Project 5 -->
       <a href="#" class="project">
-        <div class="project__inner">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--5"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">05</span>
-          <div class="project__content">
-            <h3 class="project__title">FLUX MOTION</h3>
-            <p class="project__cat">Motion Design</p>
-          </div>
-          <div class="project__visual project__visual--flux"></div>
+          <h3 class="project__title">Flux Motion</h3>
+          <p class="project__cat">Motion Design</p>
         </div>
       </a>
 
       <!-- Project 6 -->
       <a href="#" class="project">
-        <div class="project__inner">
+        <div class="project__visual">
+          <div class="project__crystal project__crystal--6"></div>
+        </div>
+        <div class="project__info">
           <span class="project__num">06</span>
-          <div class="project__content">
-            <h3 class="project__title">VERTEX LABS</h3>
-            <p class="project__cat">Development</p>
-          </div>
-          <div class="project__visual project__visual--vertex"></div>
+          <h3 class="project__title">Vertex Labs</h3>
+          <p class="project__cat">Development</p>
         </div>
       </a>
-
-      <!-- Project 7 -->
-      <a href="#" class="project project--tall">
-        <div class="project__inner">
-          <span class="project__num">07</span>
-          <div class="project__content">
-            <h3 class="project__title">AURA DESIGN</h3>
-            <p class="project__cat">Art Direction</p>
-          </div>
-          <div class="project__visual project__visual--aura"></div>
-        </div>
-      </a>
-
-      <!-- Project 8 -->
-      <a href="#" class="project">
-        <div class="project__inner">
-          <span class="project__num">08</span>
-          <div class="project__content">
-            <h3 class="project__title">NOVA SYSTEMS</h3>
-            <p class="project__cat">System Design</p>
-          </div>
-          <div class="project__visual project__visual--nova"></div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Recognition -->
-  <section class="recognition">
-    <div class="recognition__label">
-      <span class="label__num">03</span>
-      <span class="label__text">RECOGNITION</span>
-    </div>
-    <div class="recognition__list">
-      <div class="recognition__item">
-        <span class="recognition__year">2025</span>
-        <span class="recognition__name">Awwwards SOTD</span>
-      </div>
-      <div class="recognition__item">
-        <span class="recognition__year">2025</span>
-        <span class="recognition__name">FWA Award</span>
-      </div>
-      <div class="recognition__item">
-        <span class="recognition__year">2024</span>
-        <span class="recognition__name">CSS Design Awards</span>
-      </div>
-      <div class="recognition__item">
-        <span class="recognition__year">2024</span>
-        <span class="recognition__name">Webby Honoree</span>
-      </div>
     </div>
   </section>
 
@@ -254,33 +201,21 @@
   <section class="contact" id="contact">
     <div class="contact__inner">
       <div class="contact__label">
-        <span class="label__num">04</span>
+        <span class="label__num">03</span>
         <span class="label__text">CONTACT</span>
       </div>
       <div class="contact__content">
-        <h2 class="contact__title">LET'S BUILD<br>SOMETHING<br>ATOMIC.</h2>
+        <h2 class="contact__title">Let's create<br>something<br>extraordinary.</h2>
         <a href="mailto:your@email.com" class="contact__email">
           <span class="contact__email-text">your@email.com</span>
           <span class="contact__email-arrow">→</span>
         </a>
       </div>
       <div class="contact__links">
-        <a href="#" class="contact__link">
-          <span class="contact__link-label">LINKEDIN</span>
-          <span class="contact__link-arrow">→</span>
-        </a>
-        <a href="#" class="contact__link">
-          <span class="contact__link-label">TWITTER</span>
-          <span class="contact__link-arrow">→</span>
-        </a>
-        <a href="#" class="contact__link">
-          <span class="contact__link-label">DRIBBBLE</span>
-          <span class="contact__link-arrow">→</span>
-        </a>
-        <a href="#" class="contact__link">
-          <span class="contact__link-label">GITHUB</span>
-          <span class="contact__link-arrow">→</span>
-        </a>
+        <a href="#" class="contact__link">LinkedIn</a>
+        <a href="#" class="contact__link">Twitter</a>
+        <a href="#" class="contact__link">Dribbble</a>
+        <a href="#" class="contact__link">GitHub</a>
       </div>
     </div>
   </section>
@@ -289,13 +224,14 @@
   <footer class="footer">
     <div class="footer__inner">
       <span class="footer__text">© 2026 YOUR NAME</span>
-      <span class="footer__divider">●</span>
-      <span class="footer__text">CRAFTED WITH PRECISION</span>
+      <span class="footer__divider">—</span>
+      <span class="footer__text">Crafted with passion</span>
     </div>
   </footer>
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,75 +1,180 @@
-/* ── ATOMIC PORTFOLIO INTERACTIONS ── */
+/* ── IGLOO-INSPIRED WEBGL PORTFOLIO ── */
 
 const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── Page intro: typewriter ── */
+/* ── Loading Screen ── */
 (function() {
-  const overlay = document.getElementById('intro');
-  if (!overlay) return;
-  const replay = location.search.includes('replay');
-  if (noMotion || window.matchMedia('(max-width: 768px)').matches || (!replay && sessionStorage.getItem('atomic_intro'))) {
-    overlay.remove(); return;
-  }
-  if (!replay) sessionStorage.setItem('atomic_intro', '1');
+  const loading = document.getElementById('loading');
+  const progress = document.querySelector('.loading__progress');
+  const text = document.querySelector('.loading__text');
 
-  function collectTextNodes(root) {
-    const skip = '#intro,.cursor,.cursor__dot,.cursor__ring,script,style,noscript,.marquee';
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
-        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
-        if (node.parentElement.closest(skip)) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    const nodes = []; let n;
-    while ((n = walker.nextNode())) nodes.push(n);
-    return nodes;
-  }
+  if (!loading) return;
 
-  const nodes    = collectTextNodes(document.body);
-  const originals = nodes.map(n => n.textContent);
+  let loadProgress = 0;
+  const loadInterval = setInterval(() => {
+    loadProgress += Math.random() * 15;
+    if (loadProgress >= 100) {
+      loadProgress = 100;
+      clearInterval(loadInterval);
+      text.textContent = 'READY';
+      setTimeout(() => {
+        loading.classList.add('hidden');
+      }, 500);
+    }
+    progress.style.width = loadProgress + '%';
+  }, 100);
+})();
 
-  // Measure positions before clearing
-  const positions = nodes.map(n => {
-    const r = n.parentElement.getBoundingClientRect();
-    return r.top + window.scrollY;
+/* ── Three.js Crystal Scene ── */
+(function() {
+  const canvas = document.getElementById('webgl');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  // Scene setup
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true,
+    alpha: true
   });
 
-  // Clear all text (hidden under overlay)
-  nodes.forEach(n => { n.textContent = ''; });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  setTimeout(() => {
-    overlay.classList.add('fade');
-    setTimeout(() => overlay.remove(), 500);
+  // Crystal geometry
+  const crystalGeometry = new THREE.OctahedronGeometry(1, 0);
 
-    // Sort nodes top-to-bottom
-    const sorted = nodes.map((n, i) => ({
-      node: n, orig: originals[i], y: positions[i]
-    })).sort((a, b) => a.y - b.y);
+  // Crystal material with glass-like effect
+  const crystalMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x6366f1,
+    metalness: 0.1,
+    roughness: 0.1,
+    transmission: 0.9,
+    thickness: 0.5,
+    transparent: true,
+    opacity: 0.8,
+    envMapIntensity: 1
+  });
 
-    const maxY    = sorted[sorted.length - 1]?.y || 1;
-    const STAGGER = 400;
-    const AFTER_FADE = 100;
+  // Create crystal cluster
+  const crystals = [];
+  const crystalCount = 15;
 
-    sorted.forEach(({ node, orig, y }) => {
-      const charMs   = Math.max(2, Math.min(20, 400 / orig.length));
-      const startAt  = AFTER_FADE + (y / maxY) * STAGGER;
-      let i = 0;
+  for (let i = 0; i < crystalCount; i++) {
+    const crystal = new THREE.Mesh(crystalGeometry, crystalMaterial.clone());
 
-      setTimeout(function type() {
-        i++;
-        node.textContent = orig.slice(0, i);
-        if (i < orig.length) setTimeout(type, charMs);
-      }, startAt);
+    // Random position
+    crystal.position.x = (Math.random() - 0.5) * 10;
+    crystal.position.y = (Math.random() - 0.5) * 10;
+    crystal.position.z = (Math.random() - 0.5) * 5 - 3;
+
+    // Random scale
+    const scale = 0.3 + Math.random() * 0.7;
+    crystal.scale.set(scale, scale, scale);
+
+    // Random rotation
+    crystal.rotation.x = Math.random() * Math.PI;
+    crystal.rotation.y = Math.random() * Math.PI;
+
+    // Random color variation
+    const hue = 0.6 + Math.random() * 0.2;
+    crystal.material.color.setHSL(hue, 0.7, 0.6);
+
+    // Store animation data
+    crystal.userData = {
+      rotationSpeed: {
+        x: (Math.random() - 0.5) * 0.01,
+        y: (Math.random() - 0.5) * 0.01
+      },
+      floatSpeed: 0.5 + Math.random() * 0.5,
+      floatOffset: Math.random() * Math.PI * 2,
+      originalY: crystal.position.y
+    };
+
+    scene.add(crystal);
+    crystals.push(crystal);
+  }
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(ambientLight);
+
+  const pointLight1 = new THREE.PointLight(0x6366f1, 1, 100);
+  pointLight1.position.set(5, 5, 5);
+  scene.add(pointLight1);
+
+  const pointLight2 = new THREE.PointLight(0xec4899, 0.8, 100);
+  pointLight2.position.set(-5, -5, 5);
+  scene.add(pointLight2);
+
+  // Camera position
+  camera.position.z = 5;
+
+  // Mouse interaction
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+  });
+
+  // Animation loop
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+
+    if (noMotion) {
+      renderer.render(scene, camera);
+      return;
+    }
+
+    time += 0.01;
+
+    // Smooth camera movement based on mouse
+    targetX += (mouseX * 0.5 - targetX) * 0.05;
+    targetY += (mouseY * 0.3 - targetY) * 0.05;
+
+    camera.position.x = targetX;
+    camera.position.y = targetY;
+    camera.lookAt(scene.position);
+
+    // Animate crystals
+    crystals.forEach((crystal, i) => {
+      // Rotation
+      crystal.rotation.x += crystal.userData.rotationSpeed.x;
+      crystal.rotation.y += crystal.userData.rotationSpeed.y;
+
+      // Floating
+      crystal.position.y = crystal.userData.originalY +
+        Math.sin(time * crystal.userData.floatSpeed + crystal.userData.floatOffset) * 0.3;
+
+      // Subtle color shift
+      const hue = 0.6 + Math.sin(time * 0.5 + i * 0.2) * 0.1;
+      crystal.material.color.setHSL(hue, 0.7, 0.6);
     });
-  }, 200);
 
-  // Failsafe
-  setTimeout(() => {
-    nodes.forEach((n, i) => { n.textContent = originals[i]; });
-    overlay.remove();
-  }, 8000);
+    // Animate lights
+    pointLight1.position.x = Math.sin(time * 0.5) * 5;
+    pointLight1.position.z = Math.cos(time * 0.5) * 5;
+
+    pointLight2.position.x = Math.sin(time * 0.3 + Math.PI) * 5;
+    pointLight2.position.z = Math.cos(time * 0.3 + Math.PI) * 5;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  // Handle resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
 })();
 
 /* ── Custom Cursor ── */
@@ -77,57 +182,35 @@ const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (window.matchMedia('(hover:none)').matches) return;
 
   const cursor = document.querySelector('.cursor');
-  const dot = document.querySelector('.cursor__dot');
-  const ring = document.querySelector('.cursor__ring');
+  const inner = document.querySelector('.cursor__inner');
 
-  if (!cursor || !dot || !ring) return;
+  if (!cursor || !inner) return;
 
   let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
+  let cursorX = 0, cursorY = 0;
 
   document.addEventListener('mousemove', e => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    dot.style.left = mouseX + 'px';
-    dot.style.top = mouseY + 'px';
   });
 
-  // Smooth ring follow
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.15;
-    ringY += (mouseY - ringY) * 0.15;
-    ring.style.left = ringX + 'px';
-    ring.style.top = ringY + 'px';
-    requestAnimationFrame(animateRing);
+  function animateCursor() {
+    cursorX += (mouseX - cursorX) * 0.15;
+    cursorY += (mouseY - cursorY) * 0.15;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    requestAnimationFrame(animateCursor);
   }
-  animateRing();
+  animateCursor();
 
   // Hover states
-  document.querySelectorAll('a, button, .project').forEach(el => {
+  document.querySelectorAll('a, button, .project, .btn').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
   });
 })();
 
-/* ── bfcache fix: remove intro overlay on back-button restore ── */
-window.addEventListener('pageshow', () => {
-  const intro = document.getElementById('intro');
-  if (intro) intro.remove();
-});
-
-/* ── Page transitions ── */
-(function(){
-  document.querySelectorAll('a[href]').forEach(a => {
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('#') || href.startsWith('//')) return;
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      location.href = a.href;
-    });
-  });
-})();
-
-/* ── Smooth scroll for anchor links ── */
+/* ── Smooth Scroll for Anchor Links ── */
 (function() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -140,7 +223,7 @@ window.addEventListener('pageshow', () => {
   });
 })();
 
-/* ── Scroll-triggered animations ── */
+/* ── Scroll-Triggered Animations ── */
 (function() {
   if (noMotion) return;
 
@@ -158,7 +241,7 @@ window.addEventListener('pageshow', () => {
   }, observerOptions);
 
   // Observe sections
-  document.querySelectorAll('.about, .work, .recognition, .contact').forEach(section => {
+  document.querySelectorAll('.about, .work, .contact').forEach(section => {
     section.style.opacity = '0';
     section.style.transform = 'translateY(30px)';
     section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
@@ -168,7 +251,7 @@ window.addEventListener('pageshow', () => {
   // Add visible class styles
   const style = document.createElement('style');
   style.textContent = `
-    .about.visible, .work.visible, .recognition.visible, .contact.visible {
+    .about.visible, .work.visible, .contact.visible {
       opacity: 1 !important;
       transform: translateY(0) !important;
     }
@@ -176,17 +259,27 @@ window.addEventListener('pageshow', () => {
   document.head.appendChild(style);
 })();
 
-/* ── Parallax effect on hero grid ── */
+/* ── Skill Bar Animation ── */
 (function() {
   if (noMotion) return;
 
-  const heroGrid = document.querySelector('.hero__grid');
-  if (!heroGrid) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const skillBars = entry.target.querySelectorAll('.skill__fill');
+        skillBars.forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = width;
+          }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const maxScroll = window.innerHeight;
-    const progress = Math.min(scrollY / maxScroll, 1);
-    heroGrid.style.transform = `perspective(500px) rotateX(60deg) translateY(${progress * 100}px)`;
-  });
+  const skillsSection = document.querySelector('.about__skills');
+  if (skillsSection) {
+    observer.observe(skillsSection);
+  }
 })();
