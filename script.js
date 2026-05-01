@@ -1,3 +1,5 @@
+/* ── ATOMIC PORTFOLIO INTERACTIONS ── */
+
 const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── Page intro: typewriter ── */
@@ -5,13 +7,13 @@ const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay = document.getElementById('intro');
   if (!overlay) return;
   const replay = location.search.includes('replay');
-  if (noMotion || window.matchMedia('(max-width: 768px)').matches || (!replay && sessionStorage.getItem('jk_intro'))) {
+  if (noMotion || window.matchMedia('(max-width: 768px)').matches || (!replay && sessionStorage.getItem('atomic_intro'))) {
     overlay.remove(); return;
   }
-  if (!replay) sessionStorage.setItem('jk_intro', '1');
+  if (!replay) sessionStorage.setItem('atomic_intro', '1');
 
   function collectTextNodes(root) {
-    const skip = '#intro,#cursor,script,style,noscript';
+    const skip = '#intro,.cursor,.cursor__dot,.cursor__ring,script,style,noscript,.marquee';
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
@@ -37,24 +39,6 @@ const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Clear all text (hidden under overlay)
   nodes.forEach(n => { n.textContent = ''; });
 
-  // Blinking cursor bar
-  const cur = document.createElement('span');
-  cur.id = 'type-cursor';
-  document.body.appendChild(cur);
-
-  function placeCursor(node) {
-    try {
-      const range = document.createRange();
-      range.setStart(node, node.length);
-      range.collapse(true);
-      const rect = range.getBoundingClientRect();
-      const pr   = node.parentElement.getBoundingClientRect();
-      const left = rect.height ? rect.left : pr.right;
-      const top  = rect.height ? rect.top  : pr.top;
-      cur.style.cssText = `position:fixed;left:${left}px;top:${top + 1}px;height:${(rect.height || pr.height) * 0.78}px;width:2px;background:rgba(248,248,248,.75);pointer-events:none;z-index:9998;animation:tc-blink .5s step-end infinite;`;
-    } catch(e) {}
-  }
-
   setTimeout(() => {
     overlay.classList.add('fade');
     setTimeout(() => overlay.remove(), 500);
@@ -65,45 +49,65 @@ const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     })).sort((a, b) => a.y - b.y);
 
     const maxY    = sorted[sorted.length - 1]?.y || 1;
-    const STAGGER = 550; // ms from first to last start
-    const AFTER_FADE = 160;
+    const STAGGER = 400;
+    const AFTER_FADE = 100;
 
     sorted.forEach(({ node, orig, y }) => {
-      // Speed: short text types slowly (deliberate), long text types fast
-      const charMs   = Math.max(2, Math.min(28, 480 / orig.length));
+      const charMs   = Math.max(2, Math.min(20, 400 / orig.length));
       const startAt  = AFTER_FADE + (y / maxY) * STAGGER;
       let i = 0;
 
       setTimeout(function type() {
         i++;
         node.textContent = orig.slice(0, i);
-        placeCursor(node);
         if (i < orig.length) setTimeout(type, charMs);
       }, startAt);
     });
-
-    // Hide cursor after everything is typed
-    const totalMs = AFTER_FADE + STAGGER + Math.max(2, Math.min(28, 480 / (sorted[sorted.length-1]?.orig.length || 1))) * (sorted[sorted.length-1]?.orig.length || 0) + 400;
-    setTimeout(() => { cur.style.opacity = '0'; setTimeout(() => cur.remove(), 200); }, totalMs);
-  }, 280);
+  }, 200);
 
   // Failsafe
   setTimeout(() => {
     nodes.forEach((n, i) => { n.textContent = originals[i]; });
-    overlay.remove(); cur.remove();
-  }, 10000);
+    overlay.remove();
+  }, 8000);
 })();
 
-/* ── Custom cursor ── */
-const cur = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px';
-  cur.style.top  = e.clientY + 'px';
-});
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => cur.classList.add('big'));
-  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
-});
+/* ── Custom Cursor ── */
+(function() {
+  if (window.matchMedia('(hover:none)').matches) return;
+
+  const cursor = document.querySelector('.cursor');
+  const dot = document.querySelector('.cursor__dot');
+  const ring = document.querySelector('.cursor__ring');
+
+  if (!cursor || !dot || !ring) return;
+
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+  });
+
+  // Smooth ring follow
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Hover states
+  document.querySelectorAll('a, button, .project').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+})();
 
 /* ── bfcache fix: remove intro overlay on back-button restore ── */
 window.addEventListener('pageshow', () => {
@@ -123,51 +127,66 @@ window.addEventListener('pageshow', () => {
   });
 })();
 
-/* ── Code cloud following mouse ── */
-(function(){
-  if (window.matchMedia('(hover:none)').matches) return;
-  const chars = '{}[]<>/\\01=+*#;:.~&^'.split('');
-  let last = 0;
-  document.addEventListener('mousemove', e => {
-    const now = Date.now();
-    if (now - last < 40) return;
-    last = now;
-    for (let n = 0; n < 2; n++) {
-      const el = document.createElement('span');
-      el.textContent = chars[Math.floor(Math.random() * chars.length)];
-      const ox = (Math.random()-0.5)*32, oy = (Math.random()-0.5)*32;
-      el.style.cssText = 'position:fixed;left:'+(e.clientX+ox)+'px;top:'+(e.clientY+oy)+'px;font-family:monospace;font-size:'+(10+Math.random()*6).toFixed(0)+'px;color:var(--fg);opacity:'+(0.25+Math.random()*0.35).toFixed(2)+';pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:opacity .55s,transform .55s;will-change:opacity,transform;';
-      document.body.appendChild(el);
-      const dx = (Math.random()-0.5)*50, dy = -15-Math.random()*35;
-      requestAnimationFrame(() => { el.style.opacity='0'; el.style.transform='translate(calc(-50% + '+dx.toFixed(0)+'px),calc(-50% + '+dy.toFixed(0)+'px))'; });
-      setTimeout(() => el.remove(), 600);
-    }
+/* ── Smooth scroll for anchor links ── */
+(function() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   });
 })();
 
-/* ── Cursor trail ── */
-(function(){
-  if (window.matchMedia('(hover:none)').matches) return;
-  const N = 4;
-  const pos = Array.from({length:N}, () => ({x:-200,y:-200}));
-  let mx = -200, my = -200;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  const dots = pos.map((_,i) => {
-    const d = document.createElement('div');
-    d.className = 'trail-dot';
-    const sz = (3.5 - i * 0.55).toFixed(1);
-    d.style.cssText = 'width:'+sz+'px;height:'+sz+'px;opacity:'+(0.28 - i*0.055).toFixed(3)+';';
-    document.body.appendChild(d);
-    return d;
+/* ── Scroll-triggered animations ── */
+(function() {
+  if (noMotion) return;
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  // Observe sections
+  document.querySelectorAll('.about, .work, .recognition, .contact').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(30px)';
+    section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    observer.observe(section);
   });
-  const L = 0.22;
-  requestAnimationFrame(function tick(){
-    pos[0].x += (mx - pos[0].x)*L; pos[0].y += (my - pos[0].y)*L;
-    for (let i=1;i<N;i++){
-      pos[i].x += (pos[i-1].x - pos[i].x)*L;
-      pos[i].y += (pos[i-1].y - pos[i].y)*L;
+
+  // Add visible class styles
+  const style = document.createElement('style');
+  style.textContent = `
+    .about.visible, .work.visible, .recognition.visible, .contact.visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
     }
-    dots.forEach((d,i) => { d.style.left=pos[i].x+'px'; d.style.top=pos[i].y+'px'; });
-    requestAnimationFrame(tick);
+  `;
+  document.head.appendChild(style);
+})();
+
+/* ── Parallax effect on hero grid ── */
+(function() {
+  if (noMotion) return;
+
+  const heroGrid = document.querySelector('.hero__grid');
+  if (!heroGrid) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const maxScroll = window.innerHeight;
+    const progress = Math.min(scrollY / maxScroll, 1);
+    heroGrid.style.transform = `perspective(500px) rotateX(60deg) translateY(${progress * 100}px)`;
   });
 })();

@@ -3,200 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name — Portfolio</title>
+  <title>ATOMIC — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Creative portfolio showcasing design and development work.">
+  <meta name="description" content="Creative portfolio. Design meets code.">
   <meta name="theme-color" content="#000000">
-  <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
 <!-- Custom Cursor -->
-<div id="cursor"></div>
+<div class="cursor">
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"></div>
+</div>
 
 <!-- Intro Overlay -->
 <div id="intro"></div>
 
-<!-- Header -->
-<header class="header">
-  <a href="#" class="header__logo">
-    <span class="logo-text">YN</span>
-  </a>
-  <nav class="header__nav">
-    <a href="#work" class="nav-link">Work</a>
-    <a href="#about" class="nav-link">About</a>
-    <a href="#contact" class="nav-link">Contact</a>
-  </nav>
-</header>
-
-<!-- Page -->
-<div class="page">
-
-  <!-- Name Banner -->
-  <div class="name-banner">
-    <h1>Your Name</h1>
-    <a href="mailto:your@email.com" class="name-banner__cta">Get in touch →</a>
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee__inner">
+    <span>DESIGN</span>
+    <span class="marquee__dot">●</span>
+    <span>DEVELOP</span>
+    <span class="marquee__dot">●</span>
+    <span>CREATE</span>
+    <span class="marquee__dot">●</span>
+    <span>DESIGN</span>
+    <span class="marquee__dot">●</span>
+    <span>DEVELOP</span>
+    <span class="marquee__dot">●</span>
+    <span>CREATE</span>
+    <span class="marquee__dot">●</span>
   </div>
-
-  <!-- Intro Section -->
-  <div class="intro-section">
-
-    <!-- About Cell -->
-    <div class="intro-cell intro-cell--about" id="about">
-      <span class="cell-label">About</span>
-      <div class="intro-body">
-        <p>
-          I'm a creative developer and designer based in Your City. With a background in both design and engineering, I bridge the gap between aesthetics and functionality.
-        </p>
-        <p>
-          My approach combines Scandinavian minimalism with bold, expressive typography. I believe great design should communicate clearly while leaving room for interpretation and delight.
-        </p>
-      </div>
-    </div>
-
-    <!-- Press Cell -->
-    <div class="intro-cell intro-cell--press">
-      <span class="cell-label">Press</span>
-      <div class="ps-list ps-list--two-col">
-        <div class="ps-row">
-          <span class="ps-num">01</span>
-          <span class="ps-name ps-name--print">Design Weekly</span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">02</span>
-          <span class="ps-name ps-name--print">Awwwards</span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">03</span>
-          <span class="ps-name ps-name--print">CSS Tricks</span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">04</span>
-          <span class="ps-name ps-name--print">Smashing Mag</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Speaking Cell -->
-    <div class="intro-cell intro-cell--speaking">
-      <span class="cell-label">Speaking</span>
-      <div class="ps-list">
-        <div class="ps-row">
-          <span class="ps-num">01</span>
-          <span class="ps-name"><a href="#">Awwwards Conference</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">02</span>
-          <span class="ps-name"><a href="#">Design Systems Talk</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">03</span>
-          <span class="ps-name"><a href="#">Frontend Meetup</a></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Podcasts Cell -->
-    <div class="intro-cell intro-cell--podcasts">
-      <span class="cell-label">Podcasts</span>
-      <div class="ps-list">
-        <div class="ps-row">
-          <span class="ps-num">01</span>
-          <span class="ps-name"><a href="#">Design Matters</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">02</span>
-          <span class="ps-name"><a href="#">The Frontend Club</a></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Links Cell -->
-    <div class="intro-cell intro-cell--links">
-      <span class="cell-label">Links</span>
-      <div class="ps-list">
-        <div class="ps-row">
-          <span class="ps-num">01</span>
-          <span class="ps-name"><a href="#">LinkedIn</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">02</span>
-          <span class="ps-name"><a href="#">Twitter</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">03</span>
-          <span class="ps-name"><a href="#">Dribbble</a></span>
-        </div>
-        <div class="ps-row">
-          <span class="ps-num">04</span>
-          <span class="ps-name"><a href="#">GitHub</a></span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Element Grid (Projects) -->
-  <div class="element-grid" id="work">
-
-    <!-- Project 1 -->
-    <div class="element element--media" data-title="Nebula Interface">
-      <div class="placeholder placeholder--video">01</div>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="element element--media" data-title="Quantum Brand">
-      <div class="placeholder placeholder--neon">02</div>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="element element--media" data-title="Echo Platform">
-      <div class="placeholder placeholder--peacock">03</div>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="element element--media" data-title="Prism Studio">
-      <div class="placeholder placeholder--ai">04</div>
-    </div>
-
-    <!-- Project 5 -->
-    <div class="element element--media" data-title="Flux Motion">
-      <div class="placeholder placeholder--whitelight">05</div>
-    </div>
-
-    <!-- Project 6 -->
-    <div class="element element--media" data-title="Vertex Labs">
-      <div class="placeholder placeholder--teeth">06</div>
-    </div>
-
-    <!-- Project 7 -->
-    <div class="element element--media" data-title="Aura Design">
-      <div class="placeholder placeholder--flower">07</div>
-    </div>
-
-    <!-- Project 8 -->
-    <div class="element element--media" data-title="Nova Systems">
-      <div class="placeholder placeholder--volcano">08</div>
-    </div>
-
-    <!-- Empty cells for layout -->
-    <div class="element--empty"></div>
-    <div class="element--empty"></div>
-
-  </div>
-
 </div>
 
-<!-- Footer -->
-<footer class="footer" id="contact">
-  <div class="footer__bottom">
-    <p class="footer__copy">© 2026 Your Name. All rights reserved.</p>
-    <a href="mailto:your@email.com" class="footer__cta">Let's work together →</a>
-  </div>
-</footer>
+<!-- Main Container -->
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__left">
+      <span class="header__label">[PORTFOLIO]</span>
+      <span class="header__year">2026</span>
+    </div>
+    <nav class="header__nav">
+      <a href="#work" class="nav-link"><span class="nav-link__num">01</span>WORK</a>
+      <a href="#about" class="nav-link"><span class="nav-link__num">02</span>ABOUT</a>
+      <a href="#contact" class="nav-link"><span class="nav-link__num">03</span>CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__grid"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__label">CREATIVE DEVELOPER</p>
+      <h1 class="hero__title">
+        <span class="hero__line">YOUR</span>
+        <span class="hero__line hero__line--alt">NAME</span>
+      </h1>
+      <div class="hero__meta">
+        <span class="hero__location">YOUR CITY</span>
+        <span class="hero__divider">/</span>
+        <span class="hero__status">AVAILABLE</span>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span class="scroll__label">SCROLL</span>
+      <div class="scroll__line"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about__grid">
+      <div class="about__label">
+        <span class="label__num">01</span>
+        <span class="label__text">ABOUT</span>
+      </div>
+      <div class="about__content">
+        <p class="about__text">
+          I build digital experiences that live at the intersection of design and engineering. Every pixel serves a purpose, every interaction tells a story.
+        </p>
+        <p class="about__text">
+          My work is characterized by brutalist aesthetics, bold typography, and uncompromising attention to detail. I believe in the power of restraint—knowing what to leave out is as important as what to include.
+        </p>
+      </div>
+      <div class="about__stats">
+        <div class="stat">
+          <span class="stat__num">50+</span>
+          <span class="stat__label">PROJECTS</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">8</span>
+          <span class="stat__label">YEARS</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">∞</span>
+          <span class="stat__label">CURIOSITY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Section -->
+  <section class="work" id="work">
+    <div class="work__header">
+      <div class="work__label">
+        <span class="label__num">02</span>
+        <span class="label__text">SELECTED WORK</span>
+      </div>
+      <span class="work__count">[08]</span>
+    </div>
+
+    <div class="work__grid">
+      <!-- Project 1 -->
+      <a href="#" class="project project--large">
+        <div class="project__inner">
+          <span class="project__num">01</span>
+          <div class="project__content">
+            <h3 class="project__title">NEBULA INTERFACE</h3>
+            <p class="project__cat">Design / Development</p>
+          </div>
+          <div class="project__visual project__visual--nebula"></div>
+        </div>
+      </a>
+
+      <!-- Project 2 -->
+      <a href="#" class="project">
+        <div class="project__inner">
+          <span class="project__num">02</span>
+          <div class="project__content">
+            <h3 class="project__title">QUANTUM BRAND</h3>
+            <p class="project__cat">Branding</p>
+          </div>
+          <div class="project__visual project__visual--quantum"></div>
+        </div>
+      </a>
+
+      <!-- Project 3 -->
+      <a href="#" class="project">
+        <div class="project__inner">
+          <span class="project__num">03</span>
+          <div class="project__content">
+            <h3 class="project__title">ECHO PLATFORM</h3>
+            <p class="project__cat">Product Design</p>
+          </div>
+          <div class="project__visual project__visual--echo"></div>
+        </div>
+      </a>
+
+      <!-- Project 4 -->
+      <a href="#" class="project project--wide">
+        <div class="project__inner">
+          <span class="project__num">04</span>
+          <div class="project__content">
+            <h3 class="project__title">PRISM STUDIO</h3>
+            <p class="project__cat">Creative Direction</p>
+          </div>
+          <div class="project__visual project__visual--prism"></div>
+        </div>
+      </a>
+
+      <!-- Project 5 -->
+      <a href="#" class="project">
+        <div class="project__inner">
+          <span class="project__num">05</span>
+          <div class="project__content">
+            <h3 class="project__title">FLUX MOTION</h3>
+            <p class="project__cat">Motion Design</p>
+          </div>
+          <div class="project__visual project__visual--flux"></div>
+        </div>
+      </a>
+
+      <!-- Project 6 -->
+      <a href="#" class="project">
+        <div class="project__inner">
+          <span class="project__num">06</span>
+          <div class="project__content">
+            <h3 class="project__title">VERTEX LABS</h3>
+            <p class="project__cat">Development</p>
+          </div>
+          <div class="project__visual project__visual--vertex"></div>
+        </div>
+      </a>
+
+      <!-- Project 7 -->
+      <a href="#" class="project project--tall">
+        <div class="project__inner">
+          <span class="project__num">07</span>
+          <div class="project__content">
+            <h3 class="project__title">AURA DESIGN</h3>
+            <p class="project__cat">Art Direction</p>
+          </div>
+          <div class="project__visual project__visual--aura"></div>
+        </div>
+      </a>
+
+      <!-- Project 8 -->
+      <a href="#" class="project">
+        <div class="project__inner">
+          <span class="project__num">08</span>
+          <div class="project__content">
+            <h3 class="project__title">NOVA SYSTEMS</h3>
+            <p class="project__cat">System Design</p>
+          </div>
+          <div class="project__visual project__visual--nova"></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section class="recognition">
+    <div class="recognition__label">
+      <span class="label__num">03</span>
+      <span class="label__text">RECOGNITION</span>
+    </div>
+    <div class="recognition__list">
+      <div class="recognition__item">
+        <span class="recognition__year">2025</span>
+        <span class="recognition__name">Awwwards SOTD</span>
+      </div>
+      <div class="recognition__item">
+        <span class="recognition__year">2025</span>
+        <span class="recognition__name">FWA Award</span>
+      </div>
+      <div class="recognition__item">
+        <span class="recognition__year">2024</span>
+        <span class="recognition__name">CSS Design Awards</span>
+      </div>
+      <div class="recognition__item">
+        <span class="recognition__year">2024</span>
+        <span class="recognition__name">Webby Honoree</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <div class="contact__label">
+        <span class="label__num">04</span>
+        <span class="label__text">CONTACT</span>
+      </div>
+      <div class="contact__content">
+        <h2 class="contact__title">LET'S BUILD<br>SOMETHING<br>ATOMIC.</h2>
+        <a href="mailto:your@email.com" class="contact__email">
+          <span class="contact__email-text">your@email.com</span>
+          <span class="contact__email-arrow">→</span>
+        </a>
+      </div>
+      <div class="contact__links">
+        <a href="#" class="contact__link">
+          <span class="contact__link-label">LINKEDIN</span>
+          <span class="contact__link-arrow">→</span>
+        </a>
+        <a href="#" class="contact__link">
+          <span class="contact__link-label">TWITTER</span>
+          <span class="contact__link-arrow">→</span>
+        </a>
+        <a href="#" class="contact__link">
+          <span class="contact__link-label">DRIBBBLE</span>
+          <span class="contact__link-arrow">→</span>
+        </a>
+        <a href="#" class="contact__link">
+          <span class="contact__link-label">GITHUB</span>
+          <span class="contact__link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__text">© 2026 YOUR NAME</span>
+      <span class="footer__divider">●</span>
+      <span class="footer__text">CRAFTED WITH PRECISION</span>
+    </div>
+  </footer>
+
+</div>
 
 <script src="script.js"></script>
 </body>
